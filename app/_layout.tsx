@@ -1,4 +1,4 @@
-import { StyleSheet, View } from "react-native";
+import { ScrollView, StyleSheet, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { Publicacao } from './Publicacao';
 
@@ -6,18 +6,20 @@ export default function RootLayout() {
 
   const publicacoes = [
     {
+      fotoPerfil:require("./../bolsonaroImage.png"),
       nomePublicador:"Henrique",
-      fotoPrincipal: require("C:\\Users\\Unicesumar\\Desktop\\react\\myInstagram\\bolsonaroImage.png"),
+      fotoPrincipal: require("./../bolsonaroImage.png"),
       descricao:"Publi 1",
       dataPublicacao:"01/02/2025"
     }
   ]
 
   return (
-    <SafeAreaView>
+    <ScrollView>
       <View style={styles.feed}>
         {publicacoes.map((publicao) => (
           <Publicacao
+            fotoPerfil={publicao.fotoPerfil}
             nomePublicador={publicao.nomePublicador}
             fotoPrincipal={publicao.fotoPrincipal}
             descricao={publicao.descricao}
@@ -25,12 +27,12 @@ export default function RootLayout() {
           />
         ))}
       </View>
-    </SafeAreaView>
+    </ScrollView>
   );
 }
 
 const styles = StyleSheet.create({
-  feed: {
-    marginHorizontal: 8
+  feed:{
+
   }
 })

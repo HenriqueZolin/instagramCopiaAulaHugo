@@ -1,21 +1,29 @@
 import { Image, StyleSheet, Text, View } from "react-native";
 
-export function Publicacao({ nomePublicador, fotoPrincipal, descricao, dataPublicacao, }) {
+export function Publicacao({ fotoPerfil, nomePublicador, fotoPrincipal, descricao, dataPublicacao, }) {
     return (
         <View style={styles.publicacao}>
             <View style={styles.cabecalho}>
-                <Text style={styles.fotoPerfil}>Imagem</Text>
+                <Image
+                    source={fotoPerfil}
+                    style={styles.fotoPerfil}
+                />
                 <Text style={styles.nomePublicador}>{nomePublicador}</Text>
             </View>
             <View style={styles.fotoPublicacao}>
                 <Image
                     source={fotoPrincipal}
                     style={styles.fotoPrincipal}
-                    resizeMode="cover"
                 />
             </View>
-            <Text style={styles.descricao}>{descricao}</Text>
-            <Text style={styles.dataPublicacao}>{dataPublicacao}</Text>
+            <View style={styles.observacoesPublicacao}>
+                <View style={styles.descricaoCompleta}>
+                    <Text style={styles.nomePublicador}>{nomePublicador}</Text>
+                    <Text style={styles.descricao}>{descricao}</Text>
+                </View>
+                <Text style={styles.dataPublicacao}>{dataPublicacao}</Text>
+            </View>
+
         </View>
 
     )
@@ -24,36 +32,56 @@ export function Publicacao({ nomePublicador, fotoPrincipal, descricao, dataPubli
 
 const styles = StyleSheet.create({
     publicacao: {
-        marginTop: 30
+        marginTop: 30,
+        width: "100%",
     },
 
     cabecalho: {
         marginBottom: 5,
-        flexDirection:"row"
+        flexDirection: "row",
+        alignItems: "center",
+        marginHorizontal: 8
     },
 
     fotoPerfil: {
-        marginHorizontal:8
+        width: 40,
+        height: 40,
+        borderRadius: 20,
+        marginHorizontal: 8
     },
 
     nomePublicador: {
-        fontSize: 18,
+        fontSize: 15,
         fontWeight: 600,
     },
 
-    fotoPublicacao:{
-
+    fotoPublicacao: {
+        width: "100%",
+        marginTop: 5
     },
 
-    fotoPrincipal:{
+    fotoPrincipal: {
+        width: "100%",
+        aspectRatio: 1
+    },
 
+    observacoesPublicacao: {
+        marginHorizontal: 8
     },
 
     dataPublicacao: {
-        fontSize: 12
+        fontSize: 10.5,
+        color: "gray",
+        marginTop:5
     },
+
+    descricaoCompleta:{
+        flexDirection: "row",
+        marginTop: 10
+    },
+
     descricao: {
-        marginTop:10
+        marginLeft:6
     }
 
 })
