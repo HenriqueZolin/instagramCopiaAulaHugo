@@ -1,6 +1,9 @@
 import { Image, StyleSheet, Text, View } from "react-native";
+import Ionicons from 'react-native-vector-icons/Ionicons';
+import { Interacoes } from "./Interacoes";
 
-export function Publicacao({ fotoPerfil, nomePublicador, fotoPrincipal, descricao, dataPublicacao, }) {
+export function Publicacao({ fotoPerfil, nomePublicador, fotoPrincipal, descricao, dataPublicacao, quantCurtida, quantComent, quantRepubli }) {
+    
     return (
         <View style={styles.publicacao}>
             <View style={styles.cabecalho}>
@@ -14,6 +17,20 @@ export function Publicacao({ fotoPerfil, nomePublicador, fotoPrincipal, descrica
                 <Image
                     source={fotoPrincipal}
                     style={styles.fotoPrincipal}
+                />
+            </View>
+            <View style={styles.compInteracoes}>
+                <Interacoes
+                    icone={ <Ionicons name="heart-outline" size={28} color="#000" /> }
+                    quantInteracoes={ quantCurtida }
+                />
+                <Interacoes
+                    icone={ <Ionicons name="chatbubble-outline" size={26} color="#000" /> }
+                    quantInteracoes={ quantComent }
+                />
+                <Interacoes
+                    icone={ <Ionicons name="paper-plane-outline" size={26} color="#000" /> }
+                    quantInteracoes={ quantRepubli }
                 />
             </View>
             <View style={styles.observacoesPublicacao}>
@@ -65,23 +82,28 @@ const styles = StyleSheet.create({
         aspectRatio: 1
     },
 
+    compInteracoes: {
+        marginTop:8,
+        flexDirection: "row",
+    },
+
     observacoesPublicacao: {
         marginHorizontal: 8
     },
 
     dataPublicacao: {
         fontSize: 10.5,
-        color: "gray",
-        marginTop:5
+        color: "darkgray",
+        marginTop: 5
     },
 
-    descricaoCompleta:{
+    descricaoCompleta: {
         flexDirection: "row",
-        marginTop: 10
+        marginTop: 7
     },
 
     descricao: {
-        marginLeft:6
+        marginLeft: 6
     }
 
 })

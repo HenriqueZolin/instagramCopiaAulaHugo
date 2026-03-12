@@ -1,5 +1,4 @@
 import { ScrollView, StyleSheet, View } from "react-native";
-import { SafeAreaView } from "react-native-safe-area-context";
 import { Publicacao } from './Publicacao';
 
 export default function RootLayout() {
@@ -24,6 +23,9 @@ export default function RootLayout() {
             fotoPrincipal={publicao.fotoPrincipal}
             descricao={publicao.descricao}
             dataPublicacao={publicao.dataPublicacao}
+            quantCurtida={8}
+            quantComent={4}
+            quantRepubli={2}
           />
         ))}
       </View>
